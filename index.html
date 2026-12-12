@@ -139,9 +139,12 @@ function loop(ts){
 }
 requestAnimationFrame(loop);
 function tpos(t){return{x:t.clientX,y:t.clientY}}
+function begin(){if(started)return;started=true;running=true;lastT=performance.now();intro.classList.add('off');initAudio();setTimeout(startAmb,250)}
+intro.addEventListener('touchstart',function(e){e.preventDefault();begin()},{passive:false});
+intro.addEventListener('click',begin);
 cv.addEventListener('touchstart',function(e){
  e.preventDefault();
- if(!started){started=true;running=true;lastT=performance.now();intro.classList.add('off');initAudio();setTimeout(startAmb,250)}
+ begin();
  var now=performance.now();
  for(var i=0;i<e.changedTouches.length;i++){
   var t=tpos(e.changedTouches[i]);
